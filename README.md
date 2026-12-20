@@ -1,9 +1,10 @@
+<!-- Header: animated waving banner (capsule-render) -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1F3A5F,100:2088FF&height=180&section=header&text=Ayush%20Wadje&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=From%20sensor%20to%20screen&descAlignY=58&descSize=18" width="100%" alt="Ayush Wadje: From sensor to screen" />
+
 <div align="center">
 
-# Hi, I'm Ayush Wadje 👋
-
 <a href="https://github.com/AyushWadje">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2088FF&center=true&vCenter=true&width=600&lines=From+sensor+to+screen;Self-healing+CI%2FCD+with+GitHub+Actions+%2B+n8n;Linux+%7C+Cloud+%7C+IoT+%7C+ML" alt="Typing animation: From sensor to screen, Self-healing CI/CD, Linux, Cloud, IoT, ML" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2088FF&center=true&vCenter=true&width=600&lines=Self-healing+CI%2FCD+with+GitHub+Actions+%2B+n8n;Linux+%7C+Cloud+%7C+IoT+%7C+ML;Open+to+entry-level+software+roles" alt="Typing animation: Self-healing CI/CD, Linux, Cloud, IoT, ML, open to entry-level roles" />
 </a>
 
 I build the full path **from sensor to screen**: on-device models, backends, and the apps on top.
@@ -29,6 +30,12 @@ I build the full path **from sensor to screen**: on-device models, backends, and
 When a build on `main` fails, GitHub Actions calls an n8n workflow. The workflow fetches the run logs and the changed file through the GitHub REST API, asks an OpenAI model for a fix, and opens a pull request from a `ci-fix/` branch. CI then tests that pull request: on a pass you get an email with the link, and on a fail the AI tries again, up to three attempts.
 
 **Safeguards:** fixes to tests or workflow files are blocked · webhooks need a shared secret · nothing is merged automatically, so a person reviews every fix.
+
+<!-- Demo GIF: record the real pipeline run, save it as docs/demo.gif in the pipeline repo, then remove this comment's arrows to show it.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AyushWadje/Self-healing-CI-CD-pipeline-using-n8n/main/docs/demo.gif" width="720" alt="Demo: a failed build becomes a fix pull request that passes its tests" />
+</p>
+-->
 
 ```mermaid
 flowchart LR
@@ -102,6 +109,12 @@ flowchart LR
 
 ## 🧰 Toolbox
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,java,kotlin,cpp,js,linux,aws,gcp,docker,githubactions,git,github&perline=12" alt="Python, Java, Kotlin, C++, JavaScript, Linux, AWS, Google Cloud, Docker, GitHub Actions, Git, GitHub" />
+  <br/>
+  <img src="https://skillicons.dev/icons?i=fastapi,flask,mysql,sqlite,pytorch,tensorflow,arduino,raspberrypi,flutter,react,firebase,vscode&perline=12" alt="FastAPI, Flask, MySQL, SQLite, PyTorch, TensorFlow, Arduino, Raspberry Pi, Flutter, React Native, Firebase, VS Code" />
+</p>
+
 | Area | Technologies |
 |---|---|
 | **Languages** | Python, Java, Kotlin, C++ (Arduino/embedded), JavaScript, SQL |
@@ -112,6 +125,18 @@ flowchart LR
 | **IoT & Embedded** | ESP32, Raspberry Pi, nRF52840, MQTT, BLE |
 | **Mobile** | React Native (Expo), Flutter, Android SDK, Firebase |
 | **Data & Tools** | MySQL, SQLite, Git, GitHub, VS Code |
+
+---
+
+## 🐍 Contribution Activity
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AyushWadje/AyushWadje/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AyushWadje/AyushWadje/output/github-snake.svg" />
+    <img alt="Snake eating my GitHub contribution graph" src="https://raw.githubusercontent.com/AyushWadje/AyushWadje/output/github-snake.svg" />
+  </picture>
+</p>
 
 ---
 
@@ -131,3 +156,6 @@ flowchart LR
   <b>Hiring for an entry-level software role?</b><br>
   Reach me at <a href="mailto:ayushwadje@gmail.com">ayushwadje@gmail.com</a> or on <a href="https://www.linkedin.com/in/ayush-wadje-a897a9234/">LinkedIn</a>.
 </p>
+
+<!-- Footer: matching waving bar -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2088FF,100:1F3A5F&height=100&section=footer" width="100%" alt="" />
