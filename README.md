@@ -1,13 +1,51 @@
+<div align="center">
+
 # Hi, I'm Ayush Wadje 👋
+
+<a href="https://github.com/AyushWadje">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=2088FF&center=true&vCenter=true&width=600&lines=From+sensor+to+screen;Self-healing+CI%2FCD+with+GitHub+Actions+%2B+n8n;Linux+%7C+Cloud+%7C+IoT+%7C+ML" alt="Typing animation: From sensor to screen, Self-healing CI/CD, Linux, Cloud, IoT, ML" />
+</a>
 
 I build the full path **from sensor to screen**: on-device models, backends, and the apps on top.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Ayush%20Wadje-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-wadje-a897a9234/)
 [![Email](https://img.shields.io/badge/Email-ayushwadje%40gmail.com-D14836?style=flat&logo=gmail&logoColor=white)](mailto:ayushwadje@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-AyushWadje-181717?style=flat&logo=github&logoColor=white)](https://github.com/AyushWadje)
+
+</div>
 
 ---
 
 ## 🛠️ Selected Work
+
+### 🆕 Self-Healing CI/CD Pipeline *(latest)*
+
+[![CI Pipeline](https://github.com/AyushWadje/Self-healing-CI-CD-pipeline-using-n8n/actions/workflows/main.yml/badge.svg)](https://github.com/AyushWadje/Self-healing-CI-CD-pipeline-using-n8n/actions/workflows/main.yml)
+![GitHub Actions](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
+![n8n](https://img.shields.io/badge/Automation-n8n-EA4B71?style=flat&logo=n8n&logoColor=white)
+![OpenAI](https://img.shields.io/badge/AI-OpenAI-412991?style=flat&logo=openai&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20-339933?style=flat&logo=nodedotjs&logoColor=white)
+
+When a build on `main` fails, GitHub Actions calls an n8n workflow. The workflow fetches the run logs and the changed file through the GitHub REST API, asks an OpenAI model for a fix, and opens a pull request from a `ci-fix/` branch. CI then tests that pull request: on a pass you get an email with the link, and on a fail the AI tries again, up to three attempts.
+
+**Safeguards:** fixes to tests or workflow files are blocked · webhooks need a shared secret · nothing is merged automatically, so a person reviews every fix.
+
+```mermaid
+flowchart LR
+    A["Push to main"] --> B["GitHub Actions:<br/>build and test"]
+    B -- fails --> C["n8n webhook"]
+    C --> D["Fetch logs + file<br/>(GitHub REST API)"]
+    D --> E["OpenAI proposes a fix"]
+    E --> F{"Guardrail:<br/>touches tests<br/>or workflows?"}
+    F -- yes --> X["Email: could not fix"]
+    F -- no --> G["Open fix PR<br/>(ci-fix/ branch)"]
+    G --> H["CI tests the PR"]
+    H -- pass --> I["Email: ready to review"]
+    H -- "fail (under 3 tries)" --> E
+    H -- "fail (3 tries)" --> X
+```
+
+`GitHub Actions` `n8n` `OpenAI` `GitHub REST API` `Node.js` · [**View the repo →**](https://github.com/AyushWadje/Self-healing-CI-CD-pipeline-using-n8n)
 
 ### Aerolung
 A lung stress index for asthma and COPD risk. It combines live air quality (PM2.5, O₃, NO₂) with the user's SpO₂ and breathing rate, and a TensorFlow/Keras model rates flare-up risk from **Low** to **Extreme**. The FastAPI backend uses JWT auth and keeps an exposure timeline in SQLite. The Expo app shows animated lungs and a live AQI heatmap.
@@ -33,7 +71,7 @@ A transformer that predicts chemical compound toxicity using self-attention over
 
 ## 🔗 From Sensor to Screen
 
-Both of my main projects follow the same pattern: **read a signal → run a model → send the result → show it.**
+Both of my main IoT projects follow the same pattern: **read a signal → run a model → send the result → show it.**
 
 ```mermaid
 flowchart LR
@@ -67,7 +105,8 @@ flowchart LR
 | Area | Technologies |
 |---|---|
 | **Languages** | Python, Java, Kotlin, C++ (Arduino/embedded), JavaScript, SQL |
-| **Backend & Cloud** | FastAPI, Flask, REST, JWT, Docker, Google Cloud Run, AWS, CI/CD |
+| **Backend & Cloud** | FastAPI, Flask, REST, JWT, Docker, Google Cloud Run, AWS |
+| **CI/CD & Automation** | GitHub Actions, n8n, GitHub REST API, webhooks |
 | **Linux & Security** | Linux administration, OpenLDAP, MIT Kerberos, NFSv4 |
 | **Machine Learning** | PyTorch, TensorFlow/Keras, Scikit-learn, Transformers, TinyML |
 | **IoT & Embedded** | ESP32, Raspberry Pi, nRF52840, MQTT, BLE |
